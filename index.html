@@ -16,7 +16,9 @@
  body{background:#fff}.topbar,.formpanel,.previewhead,.legalnote{display:none!important}.wrap{display:block;margin:0;padding:0;max-width:none}.previewpanel{border:0;box-shadow:none;border-radius:0}.paperstage{padding:0;max-height:none;overflow:visible;background:#fff}.paper{box-shadow:none;max-width:none;width:100%;padding:0;min-height:0;font-size:10pt;line-height:1.42}.doc-top{break-inside:avoid}.doc-section,.moneytable,.signatures,.witnesses{break-inside:avoid}.doc-title{font-size:14pt}.doc-section h3{font-size:9pt}.data-item strong{font-size:9pt}.data-item span{font-size:7pt}.doc-footer{margin-top:20px}
 }
 </style>
-</head>
+
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+<style>.ocrbox{padding:16px;background:#edf6f0;border:1px solid #b9d5c5;border-radius:10px;margin-bottom:20px}.ocrbox input{max-width:100%;margin:10px 0}.pending{border:2px solid #c0392b!important;background:#fff5f5!important}.manual{border-left:3px solid #c9a96e;padding-left:7px}.ocrbox textarea{width:100%;min-height:100px}.ocrbox p{font-size:12px;line-height:1.5}.pdf-export{padding:0!important;box-shadow:none!important;min-height:0!important;width:100%!important;max-width:none!important}.pdf-export .doc-section{break-inside:avoid}.pdf-export .signatures{break-inside:avoid}</style></head>
 <body>
 <header class="topbar">
  <div class="brand"><div class="brandmark">§</div><div><h1>GERADOR DE CONTRATOS</h1><p>Venda de motocicletas · PDF pronto para assinatura</p></div></div>
@@ -26,7 +28,7 @@
  <section class="panel formpanel">
   <div class="panelhead"><h2>Dados do contrato</h2><small>Formulário rápido</small></div>
   <div class="formbody">
-   <form id="contractForm">
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" role="group" aria-label="Modo de preenchimento"><button type="button" id="autoMode" class="btn primary" aria-pressed="true">Colar mensagem</button><button type="button" id="manualMode" class="btn secondary" aria-pressed="false">Preencher manualmente</button></div><p id="modeHint" style="font-size:12px;color:#64716a">Escolha como deseja preencher o contrato. Todos os campos podem ser editados.</p><div class="ocrbox" id="ocrBox"><h3>Colar ficha do cliente</h3><p>Copie a mensagem preenchida no WhatsApp e cole abaixo. Depois confira os dados identificados.</p><textarea id="rawText" style="min-height:220px;padding:12px;border:1px solid #b9d5c5;border-radius:8px;resize:vertical" placeholder="Cole aqui a ficha completa do cliente..."></textarea><button type="button" class="btn primary" id="parseBtn">Preencher contrato automaticamente</button><p id="ocrStatus" role="status" aria-live="polite"></p></div><form id="contractForm">
     <div class="section"><h3>01 · Loja e venda</h3><div class="fields">
      <div class="field"><label for="store">Nome da loja / filial *</label><input id="store" placeholder="Nome da filial" required></div>
      <div class="field"><label for="cnpj">CNPJ *</label><input id="cnpj" placeholder="00.000.000/0000-00" required></div>
@@ -37,7 +39,7 @@
     <div class="section"><h3>02 · Comprador</h3><div class="fields">
      <div class="field full"><label for="client">Nome completo do cliente *</label><input id="client" placeholder="Nome conforme documento" required></div>
      <div class="field"><label for="cpf">CPF *</label><input id="cpf" placeholder="000.000.000-00" required></div>
-     <div class="field"><label for="rg">RG</label><input id="rg" placeholder="Número do RG"></div>
+     <div class="field"><label for="birth">Data de nascimento *</label><input id="birth" type="date" required></div><div class="field"><label for="rg">RG</label><input id="rg" placeholder="Número do RG"></div>
      <div class="field"><label for="phone">Telefone *</label><input id="phone" type="tel" placeholder="(00) 00000-0000" required></div>
      <div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="cliente@email.com"></div>
      <div class="field full"><label for="address">Endereço completo *</label><input id="address" placeholder="Rua, número, bairro, cidade/UF e CEP" required></div>
@@ -76,7 +78,7 @@
    <div class="doc-top"><div><div class="doc-brand" data-bind="store">NOME DA LOJA</div><div class="doc-sub">CNPJ: <b data-bind="cnpj">—</b></div><div class="doc-sub" data-bind="storeAddress">Endereço da filial</div></div><div class="doc-number"><b>INSTRUMENTO PARTICULAR</b>Contrato de compra e venda de motocicleta<br>Data: <span data-bind="saleDateFmt">—</span></div></div>
    <div class="doc-title">Contrato de compra e venda de motocicleta</div><p class="doc-intro">Instrumento particular — preencher, revisar e assinar pelas partes</p>
    <section class="doc-section"><h3>1. Identificação das partes</h3><p><b>VENDEDORA:</b> <span data-bind="store">NOME DA LOJA</span>, pessoa jurídica inscrita no CNPJ sob nº <span data-bind="cnpj">—</span>, com endereço em <span data-bind="storeAddress">—</span>, neste ato representada conforme seus atos constitutivos, doravante denominada <b>VENDEDORA</b>.</p>
-   <p><b>COMPRADOR(A):</b> <span data-bind="client">NOME DO CLIENTE</span>, CPF nº <span data-bind="cpf">—</span>, RG nº <span data-bind="rg">—</span>, telefone <span data-bind="phone">—</span>, e-mail <span data-bind="email">—</span>, nacionalidade <span data-bind="nationality">—</span>, estado civil <span data-bind="marital">—</span>, residente e domiciliado(a) em <span data-bind="address">—</span>, doravante denominado(a) <b>COMPRADOR(A)</b>.</p>
+   <p><b>COMPRADOR(A):</b> <span data-bind="client">NOME DO CLIENTE</span>, CPF nº <span data-bind="cpf">—</span>, RG nº <span data-bind="rg">—</span>, data de nascimento <span data-bind="birthFmt">—</span>, telefone <span data-bind="phone">—</span>, e-mail <span data-bind="email">—</span>, nacionalidade <span data-bind="nationality">—</span>, estado civil <span data-bind="marital">—</span>, residente e domiciliado(a) em <span data-bind="address">—</span>, doravante denominado(a) <b>COMPRADOR(A)</b>.</p>
    <p>As partes acima identificadas resolvem celebrar o presente contrato, mediante as condições abaixo.</p></section>
    <section class="doc-section"><h3>2. Objeto e identificação do veículo</h3><p>O objeto deste instrumento é a compra e venda da motocicleta abaixo identificada, cujas informações deverão ser conferidas pelas partes e com os documentos oficiais do veículo.</p>
    <div class="data-grid">
@@ -91,7 +93,7 @@
    <section class="doc-section"><h3>5. Entrega, documentos e responsabilidades</h3><p>A entrega da motocicleta, das chaves e dos documentos será realizada conforme as condições acordadas entre as partes e após o cumprimento dos requisitos aplicáveis à operação. As partes deverão registrar por escrito eventuais pendências documentais ou condições para a entrega.</p><p>As responsabilidades por transferência de propriedade, taxas, tributos, licenciamento, multas e demais encargos serão observadas conforme a legislação aplicável e o que tiver sido expressamente contratado. Nenhuma disposição deste instrumento afasta direitos ou deveres previstos em normas obrigatórias.</p></section>
    <section class="doc-section"><h3>6. Declarações das partes</h3><p>As partes declaram que os dados apresentados para a elaboração deste contrato são verdadeiros e que tiveram oportunidade de ler e esclarecer as condições aqui registradas. O(A) COMPRADOR(A) declara ter conferido, ou ter tido oportunidade de conferir, os dados de identificação da motocicleta e os valores desta operação.</p><p>Eventuais garantias legais, condições de conservação, acessórios, vícios aparentes ou ressalvas relativos ao veículo deverão constar em documento próprio ou no campo de condições adicionais, sem prejuízo dos direitos legalmente assegurados ao consumidor.</p></section>
    <section class="doc-section"><h3>7. Condições adicionais da negociação</h3><p data-bind="conditions">Nenhuma condição adicional informada.</p></section>
-   <section class="doc-section"><h3>8. Disposições finais</h3><p>Este instrumento registra os dados essenciais da operação descrita, devendo ser lido em conjunto com os anexos e contratos específicos que forem aplicáveis. Alterações ou ajustes deverão ser formalizados por escrito e aceitos pelas partes. A assinatura poderá ocorrer em meio físico ou eletrônico, conforme a plataforma escolhida pelas partes.</p><p>As partes elegem o foro competente conforme as regras legais aplicáveis, preservadas as normas de competência obrigatória e de proteção do consumidor.</p><p>E, por estarem de acordo com os dados e condições expressamente registrados, as partes assinam o presente instrumento.</p></section>
+   <section class="doc-section"><h3>9. Disposições finais</h3><p>Este instrumento registra os dados essenciais da operação descrita, devendo ser lido em conjunto com os anexos e contratos específicos que forem aplicáveis. Alterações ou ajustes deverão ser formalizados por escrito e aceitos pelas partes. A assinatura poderá ocorrer em meio físico ou eletrônico, conforme a plataforma escolhida pelas partes.</p><p>As partes elegem o foro competente conforme as regras legais aplicáveis, preservadas as normas de competência obrigatória e de proteção do consumidor.</p><p>E, por estarem de acordo com os dados e condições expressamente registrados, as partes assinam o presente instrumento.</p></section>
    <p style="text-align:center;margin-top:22px"><b><span data-bind="cityDate">Local e data</span></b></p>
    <div class="signatures"><div class="sign"><b data-bind="store">NOME DA LOJA</b><small>VENDEDORA · CNPJ <span data-bind="cnpj">—</span></small></div><div class="sign"><b data-bind="client">NOME DO CLIENTE</b><small>COMPRADOR(A) · CPF <span data-bind="cpf">—</span></small></div></div>
    <div class="doc-footer"><span>Contrato de compra e venda de motocicleta</span><span>Vendedor responsável: <b data-bind="seller">—</b></span></div>
@@ -99,7 +101,7 @@
  </section>
 </main>
 <script>
-const ids=['store','cnpj','seller','saleDate','storeAddress','client','cpf','rg','phone','email','address','nationality','marital','make','model','year','color','fuel','price','services','down','installment','qty','firstDue','dueDay','finance','paymentType','financed','conditions'];
+const ids=['store','cnpj','seller','saleDate','storeAddress','client','cpf','birth','rg','phone','email','address','nationality','marital','make','model','year','color','fuel','price','services','down','installment','qty','firstDue','dueDay','finance','paymentType','financed','conditions'];
 const $=id=>document.getElementById(id);
 function val(id, fallback='—'){const el=$(id);return el&&el.value.trim()?el.value.trim():fallback}
 function money(id){let s=val(id,'0').replace(/[R$\s]/g,''); if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else if(s.includes(','))s=s.replace(',','.');let n=Number(s);return Number.isFinite(n)?n:0}
@@ -107,15 +109,39 @@ function fmt(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'
 function dateFmt(s){if(!s)return '—';const p=s.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:s}
 function setBind(key,value){document.querySelectorAll(`[data-bind="${key}"]`).forEach(el=>{el.textContent=value||'—'})}
 function update(){
- const mappings={store:val('store','NOME DA LOJA'),cnpj:val('cnpj'),seller:val('seller'),saleDateFmt:dateFmt(val('saleDate','')),storeAddress:val('storeAddress','Endereço da filial'),client:val('client','NOME DO CLIENTE'),cpf:val('cpf'),rg:val('rg'),phone:val('phone'),email:val('email'),address:val('address'),nationality:val('nationality'),marital:val('marital'),make:val('make'),model:val('model'),year:val('year'),color:val('color'),fuel:val('fuel'),priceFmt:fmt(money('price')),servicesFmt:fmt(money('services')),downFmt:fmt(money('down')),installmentFmt:fmt(money('installment')),qty:val('qty'),finance:val('finance','Não informada'),paymentType:val('paymentType'),financedFmt:val('financed')?fmt(money('financed')):'Não informado',totalFmt:fmt(money('installment')*(Number(val('qty','0'))||0)),firstDueFmt:dateFmt(val('firstDue','')),dueDay:val('dueDay','Não informado'),conditions:val('conditions','Nenhuma condição adicional informada.')};
+ const mappings={birthFmt:dateFmt(val('birth','')),cancelFmt:fmt(money('price')*0.2),store:val('store','NOME DA LOJA'),cnpj:val('cnpj'),seller:val('seller'),saleDateFmt:dateFmt(val('saleDate','')),storeAddress:val('storeAddress','Endereço da filial'),client:val('client','NOME DO CLIENTE'),cpf:val('cpf'),rg:val('rg'),phone:val('phone'),email:val('email'),address:val('address'),nationality:val('nationality'),marital:val('marital'),make:val('make'),model:val('model'),year:val('year'),color:val('color'),fuel:val('fuel'),priceFmt:fmt(money('price')),servicesFmt:fmt(money('services')),downFmt:fmt(money('down')),installmentFmt:fmt(money('installment')),qty:val('qty'),finance:val('finance','Não informada'),paymentType:val('paymentType'),financedFmt:val('financed')?fmt(money('financed')):'Não informado',totalFmt:fmt(money('installment')*(Number(val('qty','0'))||0)),firstDueFmt:dateFmt(val('firstDue','')),dueDay:val('dueDay','Não informado'),conditions:val('conditions','Nenhuma condição adicional informada.')};
  Object.entries(mappings).forEach(([k,v])=>setBind(k,v));
  const d=val('saleDate','');const city=val('storeAddress','');let cityName='';if(city){const parts=city.split(',').map(s=>s.trim()).filter(Boolean);cityName=parts.length>1?parts[parts.length-1]:city}setBind('cityDate',(cityName?cityName+' — ':'')+(d?dateFmt(d):'Data da venda'));
  $('toast').style.display='block';setTimeout(()=>{$('toast').style.display='none'},2400);
 }
 ids.forEach(id=>$(id).addEventListener('input',()=>{update();$('toast').style.display='none'}));
 $('contractForm').addEventListener('submit',e=>{e.preventDefault();update()});
-$('pdfBtn').addEventListener('click',()=>{update();window.print()});
-$('clearBtn').addEventListener('click',()=>{if(!confirm('Limpar todos os campos preenchidos?'))return;$('contractForm').reset();update()});
+$('pdfBtn').addEventListener('click',async()=>{update();if(!$('contractForm').reportValidity())return;if(money('price')<=0){alert('Informe um valor válido para a motocicleta.');return}if(!confirm('Confirme que todos os dados foram revisados antes de gerar o PDF.'))return;const btn=$('pdfBtn');btn.disabled=true;const copy=$('contract').cloneNode(true);copy.classList.add('pdf-export');try{if(typeof html2pdf!=='function')throw Error('Biblioteca indisponível');await html2pdf().set({margin:13,filename:'Contrato-motocicleta.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['.doc-section','.signatures','.doc-top','.moneytable']}}).from(copy).save()}catch(e){alert('Não foi possível gerar o PDF. Verifique a conexão e tente novamente.')}finally{btn.disabled=false}});
+$('clearBtn').addEventListener('click',()=>{if(!confirm('Limpar todos os campos preenchidos?'))return;$('contractForm').reset();$('rawText').value='';$('ocrStatus').textContent='';document.querySelectorAll('.pending').forEach(el=>el.classList.remove('pending'));update()});
 const now=new Date();$('saleDate').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;update();
+
+const manual=['store','cnpj','storeAddress','seller','financed','services'];
+manual.forEach(id=>{const el=$(id);el.required=true;el.closest('.field').classList.add('manual');el.closest('.field').querySelector('label').append(' · Manual')});
+const labels={'nome completo':'client','cpf':'cpf','rg':'rg','data de nascimento':'birth','nacionalidade':'nationality','estado civil':'marital','telefone':'phone','e-mail':'email','email':'email','rua':'rua','numero':'numero','complemento':'complemento','bairro':'bairro','cidade':'cidade','estado':'estado','cep':'cep','marca':'make','modelo':'model','ano de fabricacao/modelo':'year','cor':'color','combustivel':'fuel','valor da motocicleta':'price','valor da entrada':'down','valor da parcela':'installment','quantidade de parcelas':'qty','forma de pagamento':'paymentType','financeira':'finance','data do primeiro vencimento':'firstDue','dia de vencimento mensal':'dueDay','observacoes':'conditions'};
+const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const auto=[...new Set(Object.values(labels).filter(k=>$(k))), 'address'];
+function parseDate(v){let m=v.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`: /^\d{4}-\d{2}-\d{2}$/.test(v)?v:''}
+function parseFicha(){if(!$('rawText').value.trim()){$('ocrStatus').textContent='Cole a mensagem do cliente antes de continuar.';return}const found={};for(const line of $('rawText').value.split(/\r?\n/)){const m=line.match(/^\s*[^\p{L}\p{N}]*([^:]+):\s*(.*?)\s*$/u);if(!m)continue;const key=labels[norm(m[1].replace(/[*_~`]/g,''))];const value=m[2].replace(/^\*+|\*+$/g,'').trim();if(key&&value)found[key]=value}
+const addressKeys=['rua','numero','complemento','bairro','cidade','estado','cep'];const missingAddress=addressKeys.filter(k=>k!=='complemento'&&!found[k]);if(addressKeys.some(k=>found[k]))found.address=addressKeys.filter(k=>found[k]).map(k=>found[k]).join(', ');
+const missing=[];for(const id of auto){const el=$(id);let v=found[id]||'';if(['birth','firstDue'].includes(id))v=parseDate(v);if(el.tagName==='SELECT'&&v){const opt=[...el.options].find(o=>norm(o.value)===norm(v));if(opt)v=opt.value;else if(id==='paymentType'){const n=norm(v);v=n.includes('financ')?el.options[1].value:n.includes('vista')?el.options[2].value:n.includes('parcel')||n.includes('promiss')?el.options[0].value:''}else v=''}el.value=v;const bad=!v||!el.value||!el.validity.valid||(id==='address'&&missingAddress.length>0);el.classList.toggle('pending',bad);if(bad)missing.push(el.closest('.field').querySelector('label').textContent)}update();$('ocrStatus').textContent=missing.length?'Atenção: revise ou preencha manualmente: '+missing.join('; ')+(missingAddress.length?' (endereço: '+missingAddress.join(', ')+')':''):'Campos identificados. Confira os dados e preencha os seis campos manuais.';}
+function setMode(isManual){
+ $('ocrBox').hidden=isManual;
+ $('autoMode').className='btn '+(isManual?'secondary':'primary');
+ $('manualMode').className='btn '+(isManual?'primary':'secondary');
+ $('autoMode').setAttribute('aria-pressed',String(!isManual));
+ $('manualMode').setAttribute('aria-pressed',String(isManual));
+ $('modeHint').textContent=isManual?'Preencha todos os dados diretamente no formulário. Nenhuma mensagem é necessária.':'Cole a mensagem da ficha ou edite qualquer campo manualmente.';
+ if(isManual)$('store').focus();
+}
+$('autoMode').onclick=()=>setMode(false);
+$('manualMode').onclick=()=>setMode(true);
+$('parseBtn').onclick=parseFicha;
+
+ids.forEach(id=>$(id).addEventListener('input',()=>{if($(id).value.trim()&&$(id).validity.valid)$(id).classList.remove('pending')}));
 </script>
 </body></html>
